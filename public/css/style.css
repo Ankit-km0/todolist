@@ -1,0 +1,248 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: sans-serif;
+}
+
+
+
+.navbar{
+    height: 100px;
+    color:aliceblue;
+    background-color: rgb(49, 50, 53);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    
+}
+.right-bar{
+    margin-left: 10px;
+}
+
+.left-bar{
+    display: flex;
+    align-items: center;
+    margin-right: 7px;
+    
+}
+
+.left-bar-a{
+    text-decoration: none;
+    margin-right: 25px;
+    color: aliceblue;
+}
+
+
+
+.mainbody{
+    max-width: 400px;  
+    margin: 50px auto;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgb(176, 176, 176);
+    border-radius: 10PX;
+    /* box-sizing: border-box; */
+}
+.mainbody h1{
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+.form-box{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    box-sizing: border-box;
+    
+}
+
+textarea{
+    height: 100px;
+}
+
+
+#form h4{
+    margin-bottom:  5px;
+    color: #333;
+}
+
+
+#btn{
+    padding: 14px 0px 14px 0px;
+    max-width: 400px;
+    width: 100%;
+    color: aliceblue;
+    background-color: #007bff;
+    border-radius: 5px;
+    border: 1px solid gray;
+    cursor: pointer;
+}
+
+#btn:hover{
+    background-color: #0066cc;
+}
+
+.Body-of-web {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.data-listed{
+    max-width: 600px;
+    width: 400px;
+    margin: auto;
+    margin-top: 15px;
+    list-style: none;
+}
+.data-listed-text{
+    text-align: left;
+    margin-top: 20px;
+    /* border: 1px solid #333; */
+    border-left: 15px solid rgb(144, 250, 245);
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgb(176, 176, 176);
+    /* background-color: rgb(255, 255, 255); */
+    background: linear-gradient(120deg, #a9d3f8 0%, #b9fbff 100%);
+    background: linear-gradient(to right, #e7fff7 , #a5d2fe);
+    padding: 20px 20px;
+    margin-bottom: 15px;
+}
+
+#logout{
+    color: rgb(255, 0, 0);
+}
+
+.text-title{
+    font-weight: bold;
+    font-size: 19px;
+    color: rgb(47, 47, 47);
+    margin-bottom: 5px;
+}
+
+.text-discription{
+    color: rgb(127, 126, 126);
+    font-size: 17px;
+}
+
+.listbtnhead{
+    margin-top: 12px;
+}
+.listbtn {
+    margin-left: 4px;
+    margin-top: 7px;
+    padding: 7px;
+    border-radius: 3px;
+    font-size: 16px;
+    background-color: rgb(255, 82, 82);
+    color:white ;
+    border: 0px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.listbtn:hover{
+    background-color: rgb(255, 0, 0);
+
+}
+#updatebtn{
+    background-color: lightgreen;
+}
+
+#updatebtn:hover{
+    background-color: rgb(0, 158, 0);
+}
+/* 1. Global Layout */
+.bodyy  {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #4facfe;
+    background: linear-gradient(120deg, #4facfe 0%, #00f2fe 100%);
+    background: linear-gradient(to right, #43cea2 , #185a9d);
+    height: 86.3vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. Form Container (The Card) */
+#formid {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. Typography */
+#formid h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* 4. Input Fields */
+#formid input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e1e1e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    box-sizing: border-box; /* Ensures padding doesn't break width */
+}
+
+#formid input:focus {
+    border-color: #667eea;
+}
+
+/* 5. Labels (Styled as captions since they are below inputs) */
+#formid label {
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 20px;
+    margin-bottom: 5px; /* Space before the next input */
+    display: block;
+    cursor: text;
+}
+
+/* 6. Error Messages */
+.email.error, .password.error {
+    color: #de0000; /* Red color for errors */
+    font-size: 0.9rem;
+    font-weight: 500;
+     margin-top: 5px; /*Pull it up closer to the input/label group */
+    margin-bottom: 15px;
+    min-height: 10px;/*  Keeps layout stable even if empty */
+}
+
+/* 7. Submit Button */
+#formid button {
+    width: 100%;
+    padding: 14px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+#formid button:hover {
+    background: #5a6fd1;
+    transform: translateY(-2px);
+}

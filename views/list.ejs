@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO-APP</title>
+<link rel="stylesheet" href="/css/style.css" type="text/css">
+
+</head>
+<body>
+
+    <%- include('navbar') %>
+
+    <div class="Body-of-web">
+        <h1>Task List Page</h1>
+            <ul class="data-listed">
+                <% for(let i=0;i<datalist.length ;i++) {%>
+                    <li class="data-listed-text">
+                    <div class="text-title" >
+                        <%= datalist[i].tasktitle %>
+                    </div>
+                    <div class="text-discription">
+                        <%= datalist[i].Discription %>
+                    </div>
+                    <div class="listbtnhead">
+                    <!-- <input type="checkbox" class="select" name="select"> -->
+                    <a class="listbtn" href="/delete/<%= datalist[i]._id %>">Delete</a>
+                    <a class="listbtn" id="updatebtn" href="/update/<%= datalist[i]._id %>">update</a>
+                    </div>
+                    </li>
+        
+                <%  } %>
+            </ul>
+
+    </div>
+    
+</body>
+</html>

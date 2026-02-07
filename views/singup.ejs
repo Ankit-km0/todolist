@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signup</title>
+    <link rel="stylesheet" href="/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <%- include('navbar') %>
+<div class="bodyy">
+
+    <form method="post" action="/signup" id="formid">
+        <h1> signup </h1>
+        <label for="email">Email</label>
+        <input type="text" placeholder="email" name="email"/>
+        <div class="email error"></div>
+        <label for="password">Password</label>
+        <input type="password" placeholder="password" name="password"/>
+        <div class="password error"></div>
+
+        <button> signup </button>
+    </form>
+</div>
+<script>
+    const form=document.querySelector('form')
+    const emailerr=document.querySelector('.email.error')
+    const passworderr=document.querySelector('.password.error')
+
+
+
+
+    form.addEventListener('submit',async (e)=>{
+        e.preventDefault();
+
+
+
+        const email=form.email.value;
+        const password=form.password.value;
+
+        try{
+            const result=await fetch('/signup',{
+                method:"post",
+                body:JSON.stringify({email , password}),
+                headers:{'Content-Type':'application/json'}
+            })
+            const data=await result.json()
+            console.log(data)
+
+            if(data.email || data.password){
+                emailerr.textContent=data.email;
+                passworderr.textContent=data.password;
+            }
+            if(data.user){
+                location.assign('/list');
+            }
+            
+        }catch(err){
+            console.log(err);
+        }
+
+    })
+</script>
+</body>
+</html>

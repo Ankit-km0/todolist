@@ -18,6 +18,7 @@ const dburl="mongodb://localhost:27017/TODO"
 app.use(express.json());
 app.use(cookieParser())
 app.use(express.urlencoded({extended:true}));
+app.use(checkuser);
 app.use(router)
 
 // const studentschema=mongoose.Schema({

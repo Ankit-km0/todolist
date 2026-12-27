@@ -11,14 +11,14 @@ A task manager with user accounts, built with Node.js, Express, MongoDB and EJS.
 
 ## Tech Stack
 
-- *Backend:* Node.js, Express.js
-- *Database:* MongoDB, Mongoose
-- *Views:* EJS, CSS
-- *Authentication:* JSON Web Tokens, bcrypt
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB, Mongoose
+- **Views:** EJS, CSS
+- **Authentication:** JSON Web Tokens, bcrypt
 
 ## Project Structure
 
-
+```
 todolist/
 ├── controler/     # sign-up, login and logout logic
 ├── middleware/    # route protection
@@ -27,7 +27,7 @@ todolist/
 ├── routes/        # authentication routes
 ├── views/         # EJS pages
 └── server.js      # entry point and task routes
-
+```
 
 ## Getting Started
 
@@ -38,21 +38,17 @@ todolist/
 
 ### Installation
 
-bash
+```bash
 git clone https://github.com/Ankit-km0/todolist.git
 cd todolist
-npm init -y
-npm pkg set type=module
-npm install express mongoose mongodb ejs cookie-parser jsonwebtoken bcrypt validator
-node server.js
-
+npm install
+JWT_SECRET=any-long-random-text node server.js
+```
 
 Then open http://localhost:3200/signup to create an account. Your tasks are at http://localhost:3200/list.
 
 ## Future Improvements
 
-- Move the database URL and JWT secret to environment variables
-- Restrict task updates and deletion to the task's owner
 - Add natural-language task entry using an LLM API
 
 ## Author

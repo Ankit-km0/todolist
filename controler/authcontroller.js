@@ -27,7 +27,7 @@ const handleError=(err)=>{
 
 const maxAge= 3*60*60*24;
 const createtoken= (id) =>{
-    return jwt.sign({id},'why would you come',{
+    return jwt.sign({id},process.env.JWT_SECRET,{
         expiresIn: maxAge
     });
 }

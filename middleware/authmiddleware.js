@@ -1,16 +1,17 @@
 import jwt from 'jsonwebtoken'
+import User from '../models/user.js'
 
 const requireauth=(req,resp,next)=>{
     const token=req.cookies.jwt;
 
     if(token){
-        jwt.verify(token,'why would you come',(err,decodedToken)=>{
+        jwt.verify(token,process.env.JWT_SECRET,(err,decodedToken)=>{
 
             if(err){
                 console.log(err.message)
                 resp.redirect("/login");
             }else{
-                console.log(decodedToken);
+                req.userId=decodedToken.id;
                 next();
 
             }
@@ -24,15 +25,15 @@ export const checkuser=  (req,resp,next)=>{
     const token=req.cookies.jwt;
 
     if(token){
-        jwt.verify(token,'why would you come', async (err,decodedToken)=>{
+        jwt.verify(token,process.env.JWT_SECRET, async (err,decodedToken)=>{
 
             if(err){
                 console.log(err.message)
                 resp.locals.user=null;
 
-                resp.redirect("/login");
+                resp.clearCookie('jwt');
+                next();
             }else{
-                console.log(decodedToken);
                 let user= await User.findById(decodedToken.id)
                 resp.locals.user=user;
                 next();
